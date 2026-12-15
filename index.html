@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="description"
+      content="Courses, lectures, assignments and live classes in a quiet library."
+    />
+    <meta name="referrer" content="no-referrer" />
     <title>Studium Bibliotheca Sapientia</title>
+    <!-- connect to the API before the app's code asks for data -->
+    <link rel="preconnect" href="%VITE_API_URL%" crossorigin />
+    <script src="/theme.js"></script>
   </head>
   <body>
+    <noscript>Studium needs JavaScript. Turn it on and reload the page.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,1 +1,208 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/lora/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+
+/* Theme tokens (docs/DESIGN.md section 2). Light is the morning room, dark the reading room after
+   hours. public/theme.js sets data-theme before first paint. src/styles/contrast.test.ts checks
+   every required pair in both modes, so change values here and run the tests. */
+:root {
+  color-scheme: light;
+  --bg: #f4ecd8;
+  --surface: #fbf6e9;
+  --raised: #fffdf6;
+  --text: #3b2f26;
+  --muted: #6a5a4b;
+  --line: #d9cbae;
+  --control: #857158;
+  --focus: #4d5a39;
+  --link: #7d3c3c;
+  --success: #46562f;
+  --warning: #7a5200;
+  --danger: #9b2c2c;
+  --primary: #4d5a39;
+  --primary-hover: #3f4b2e;
+  --on-primary: #fbf6e9;
+  --accent: #c98f8f;
+  --on-accent: #3b2f26;
+  --nature: #9caf88;
+  --on-nature: #3b2f26;
+  --seal: #d9a441;
+  --on-seal: #3b2f26;
+  --danger-fill: #9b2c2c;
+  --on-danger: #fffdf6;
+  --shadow-tint: 59 47 38;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1b1410;
+  --surface: #241b16;
+  --raised: #2f231c;
+  --text: #e9dfc7;
+  --muted: #b8a98c;
+  --line: #4a3a2e;
+  --control: #8f7a5f;
+  --focus: #e3c07f;
+  --link: #d0ac73;
+  --success: #9dbb8a;
+  --warning: #e0b35a;
+  --danger: #e8948f;
+  --primary: #b08d57;
+  --primary-hover: #c4a26b;
+  --on-primary: #1b1410;
+  --accent: #6b1e23;
+  --on-accent: #e9dfc7;
+  --nature: #2f3d2c;
+  --on-nature: #e9dfc7;
+  --seal: #8c2a30;
+  --on-seal: #f7eee0;
+  --danger-fill: #8f2a30;
+  --on-danger: #f7eee0;
+  --shadow-tint: 8 5 3;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-focus: var(--focus);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-nature: var(--nature);
+  --color-on-nature: var(--on-nature);
+  --color-seal: var(--seal);
+  --color-on-seal: var(--on-seal);
+  --color-danger-fill: var(--danger-fill);
+  --color-on-danger: var(--on-danger);
+
+  --font-display: 'Cormorant Garamond Variable', 'Iowan Old Style', Georgia, serif;
+  --font-serif: 'Lora Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2rem, 1.75rem + 1vw, 2.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.4;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.4;
+
+  --radius-control: 3px;
+  --radius-card: 6px;
+  --radius-dialog: 10px;
+  --shadow-card: 0 1px 2px rgb(var(--shadow-tint) / 0.12), 0 4px 12px rgb(var(--shadow-tint) / 0.1);
+  --shadow-dialog: 0 16px 48px rgb(var(--shadow-tint) / 0.28);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+}
+
+@layer base {
+  body {
+    @apply bg-bg font-sans text-ui text-text antialiased;
+    /* paper grain: generated noise at 4%, on the page background only (cards cover it) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+  }
+
+  a {
+    @apply text-link underline underline-offset-2;
+  }
+
+  /* 2 px ring with a 2 px gap, never removed (DESIGN.md section 12) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+}
+
+@layer components {
+  /* the page's single reading column */
+  .prose-body {
+    @apply max-w-[68ch] font-serif text-body;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Illustrations (src/components/illustrations.tsx): transform and opacity only. */
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes quill-write {
+  20%,
+  60% {
+    transform: rotate(-6deg) translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: rotate(4deg) translateX(4px);
+  }
+}
+@keyframes bell-ring {
+  20%,
+  60% {
+    transform: rotate(-12deg);
+  }
+  40%,
+  80% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes flicker {
+  50% {
+    opacity: 0.75;
+    transform: scale(0.92, 1.06);
+  }
+}
+@keyframes petal-fall {
+  to {
+    opacity: 0;
+    transform: translate(40px, 105vh) rotate(540deg);
+  }
+}
+@keyframes seal-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-20deg);
+  }
+}

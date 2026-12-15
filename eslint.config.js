@@ -13,6 +13,11 @@ export default defineConfig(
     extends: [tseslint.configs.recommendedTypeChecked, reactHooks.configs.flat.recommended],
     languageOptions: { globals: globals.browser, parserOptions: { projectService: true } },
     rules: {
+      // async event handlers are fine in React; promises elsewhere are still checked
+      '@typescript-eslint/no-misused-promises': [
+        'error',
+        { checksVoidReturn: { attributes: false } },
+      ],
       // Security requirement 9: user text is always rendered as plain text.
       'no-restricted-syntax': [
         'error',
@@ -22,6 +27,15 @@ export default defineConfig(
         },
       ],
     },
+  },
+  {
+    // Node, with one callback that runs in the browser
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    files: ['public/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
   },
   prettier,
 );

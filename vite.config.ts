@@ -6,7 +6,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { tsconfigPaths: true },
   server: { port: 5173, strictPort: true },
+  // the 3D chunk (Three.js) is ~600 KB minified, 241 KB compressed: loaded on demand, within its budget
+  build: { chunkSizeWarningLimit: 800 },
   test: {
+    include: ['src/**/*.test.{ts,tsx}'],
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test-setup.ts',

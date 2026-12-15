@@ -28,4 +28,23 @@ export function parseEnv(source: Record<string, unknown>): Env {
   };
 }
 
-export const env = parseEnv(import.meta.env);
+// A build without its settings would show a blank page. Instead it starts with harmless
+// placeholders, and main.tsx shows which settings are missing (names only).
+let problem: string | undefined;
+function load(): Env {
+  try {
+    return parseEnv(import.meta.env);
+  } catch (err) {
+    problem = (err as Error).message;
+    return {
+      VITE_API_URL: 'http://misconfigured.invalid',
+      VITE_SUPABASE_URL: 'http://misconfigured.invalid',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'missing',
+    };
+  }
+}
+
+export const env = load();
+
+/** The missing or invalid settings, by name, or undefined when the build is configured. */
+export const envProblem = problem;

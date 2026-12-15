@@ -7,12 +7,24 @@ import { AuthProvider } from '@/app/auth';
 import { routes } from '@/app/routes';
 import { ToastProvider } from '@/components/feedback';
 import { queryClient } from '@/lib/api';
-import '@/lib/env';
+import { envProblem } from '@/lib/env';
 import '@/index.css';
+
+const root = document.getElementById('root')!;
+
+if (envProblem) {
+  // plain DOM, no app: say what is missing instead of showing a blank page
+  const names = [...envProblem.matchAll(/^\s+(\w+):/gm)].map((match) => match[1]).join(', ');
+  const box = document.createElement('main');
+  box.className = 'mx-auto max-w-xl px-4 py-16 prose-body';
+  box.innerText = `This site is not configured yet. Missing or invalid settings: ${names}. Add them in the hosting settings, then build and deploy again.`;
+  root.append(box);
+  throw new Error(envProblem);
+}
 
 const router = createBrowserRouter(routes);
 
-createRoot(document.getElementById('root')!).render(
+createRoot(root).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

@@ -200,9 +200,9 @@ export function StudyScene({ still = false }: { still?: boolean }) {
   useEffect(() => {
     // three.js objects are changed in place; get() reads the live camera
     const { camera } = get();
-    // framed tight on the desk, so the scene fills its 16:10 box
-    camera.position.set(0, 0.55, 3.25);
-    camera.lookAt(0, -0.28, 0);
+    // the whole desk in view with a margin, so it reads as an object on the page, not a cropped box
+    camera.position.set(0, 0.7, 4.1);
+    camera.lookAt(0, -0.36, 0);
     if ('fov' in camera) {
       camera.fov = 34;
       camera.updateProjectionMatrix();
@@ -217,7 +217,7 @@ export function StudyScene({ still = false }: { still?: boolean }) {
   return (
     <>
       {/* the budget: one point light (the candle) and ambient, no shadows */}
-      <ambientLight intensity={c.dark ? 0.45 : 1.6} />
+      <ambientLight intensity={c.dark ? 0.6 : 1.6} />
       <pointLight
         position={[-1.1, 0.6, 0.6]}
         intensity={c.dark ? 7 : 4}
@@ -226,8 +226,8 @@ export function StudyScene({ still = false }: { still?: boolean }) {
       />
       <group ref={rig}>
         {/* desk */}
-        <mesh position={[0, -0.6, 0]}>
-          <boxGeometry args={[3.6, 0.12, 1.8]} />
+        <mesh position={[0, -0.57, 0]}>
+          <boxGeometry args={[3.3, 0.06, 1.6]} />
           <meshStandardMaterial color={c.dark ? '#3a2a1f' : '#d8c3a0'} roughness={0.85} />
         </mesh>
         <Book

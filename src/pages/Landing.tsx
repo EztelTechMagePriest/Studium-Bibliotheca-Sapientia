@@ -34,20 +34,20 @@ export function Landing() {
           {/* the headline is plain HTML and the largest content: it never waits for 3D */}
           {/* not animated: it is the page's largest content, shown as soon as possible */}
           <h1 tabIndex={-1} className="text-display outline-none">
-            Dare to know.
+            Dare to know
           </h1>
           <m.p {...stagger(2)} className="prose-body text-muted">
             Courses, live classes and feedback in one quiet library.
           </m.p>
           <m.div {...stagger(3)} className="flex flex-wrap gap-3">
-            <ButtonLink to="/courses">Browse Courses</ButtonLink>
+            <ButtonLink to="/courses">Browse courses</ButtonLink>
             {profile ? (
               <ButtonLink variant="secondary" to={homeFor(profile.role)}>
-                Go to My Desk
+                Go to my desk
               </ButtonLink>
             ) : (
               <ButtonLink variant="secondary" to="/signup">
-                Sign Up
+                Create account
               </ButtonLink>
             )}
           </m.div>
@@ -68,8 +68,8 @@ export function Landing() {
         />
       </section>
 
-      <section className="py-10">
-        <div className="mb-6 flex items-end justify-between gap-4">
+      <section className="pt-8 pb-10">
+        <div className="mb-6 flex items-baseline justify-between gap-4">
           <h2 className="text-h2">Newest courses</h2>
           <Link to="/courses" className="text-ui">
             See all courses
@@ -94,7 +94,7 @@ export function Landing() {
 
       <FlourishRule className="mx-auto my-6" />
 
-      <section className="grid gap-10 py-10 md:grid-cols-2">
+      <section className="grid gap-10 pt-10 md:grid-cols-2">
         <div className="flex gap-5">
           <Quill className="shrink-0" />
           <div>

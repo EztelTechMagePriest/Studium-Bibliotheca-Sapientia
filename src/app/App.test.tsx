@@ -132,7 +132,7 @@ describe('account screens', () => {
 
   it('shows the landing headline', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Dare to know.');
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Dare to know');
   });
 
   it('shows a 404 page for unknown paths', async () => {
